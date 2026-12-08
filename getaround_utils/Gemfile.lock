@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    getaround_utils (0.5.0)
+    getaround_utils (0.5.1)
 
 GEM
   remote: https://rubygems.org/
