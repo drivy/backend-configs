@@ -115,5 +115,12 @@ describe GetaroundUtils::Railties::Ougai do
         .with("WARN", kind_of(Time), nil, { key: :value, msg: 'message', sidekiq: { job_id: 'test' } })
       worker.new.perform
     end
+
+    it 'leaves out an empty sidekiq context' do
+      Thread.current[:sidekiq_context] = {}
+      expect(Rails.application.config.ougai_logger.formatter).to receive(:call)
+        .with("WARN", kind_of(Time), nil, { key: :value, msg: 'message' })
+      worker.new.perform
+    end
   end
 end
