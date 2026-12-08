@@ -246,6 +246,38 @@ You may set / override the configured thresholds with an environment variable of
 
 For more details, [read the spec](spec/getaround_utils/mixins/loggable_spec.rb#L171)
 
+## Sidekiq
+
+### GetaroundUtils::Sidekiq::JobLogger
+
+A Sidekiq (>= 8) job logger writing structured logs, through `GetaroundUtils::Mixins::Loggable` on Sidekiq's logger:
+one `Sidekiq job args` line per attempt, then a `Sidekiq job status update` line when the job starts and one when it
+ends, with `job_status` `done`, `failed` or `interrupted` (still running when Sidekiq shut down; it is requeued).
+
+*Example in `config/initializers/sidekiq.rb`*
+```ruby
+require 'getaround_utils/sidekiq/job_logger'
+
+Sidekiq.default_configuration[:job_logger] = GetaroundUtils::Sidekiq::JobLogger
+```
+
+| Field | |
+|---|---|
+| `job_uuid`, `job_name`, `job_wrapped`, `job_queue`, `job_bid` | the jid, class, ActiveJob wrapped class, queue and batch id |
+| `job_args` | the job's arguments, verbatim (`Sidekiq job args` line only) |
+| `job_attempt` | 1 for the first run, 2 for the first retry… (`job_retry_count`: Sidekiq's `retry_count`, nil then 0…) |
+| `job_retry` | the job's `retry` option |
+| `job_tid`, `job_pid`, `job_hostname`, `job_process` | the thread (as in Sidekiq's logs and Web UI), pid, hostname, and a random id per process boot |
+| `job_created_at`, `job_enqueued_at`, `job_started_at`, `job_stopped_at` | UTC times |
+| `job_enqueued_for` | seconds waited in the queue |
+| `job_running_for` | seconds the job ran (end lines only, monotonic clock) |
+| `job_error_class`, `job_error_message` | on `failed`: the job's error (not Sidekiq's retry wrapper), message cut to 200 characters |
+| `job_log_version` | `2` |
+
+`skip_default_job_logging` turns it off.
+
+For more details, [read the spec](spec/getaround_utils/sidekiq/job_logger_spec.rb)
+
 ## Misc
 
 ### GetaroundUtils::Utils::DeepKeyValue

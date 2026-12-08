@@ -21,6 +21,11 @@ describe GetaroundUtils::Ougai::JsonFormatter do
         .to eq(%{{"severity":"INFO","key":"value"}\n})
     end
 
+    it 'includes the time of the log, in epoch milliseconds' do
+      expect(subject._call('INFO', Time.at(1_765_000_000, 123_456, :usec).utc, nil, msg: 'string'))
+        .to eq(%{{"timestamp":1765000000123,"severity":"INFO","caption":"string"}\n})
+    end
+
     it 'include appname when provided' do
       expect(subject._call('INFO', nil, 'appname', msg: 'string', key: :value))
         .to eq(%{{"severity":"INFO","progname":"appname","caption":"string","key":"value"}\n})
