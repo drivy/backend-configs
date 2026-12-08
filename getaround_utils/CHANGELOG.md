@@ -1,3 +1,10 @@
+## [0.5.1] 2026-12-08
+
+### Changed
+
+- `GetaroundUtils::Ougai::JsonFormatter`: no longer writes `timestamp` (added in 0.5.0). The container runtime already
+  timestamps each line when it reaches stdout, so it added log volume for no real precision.
+
 ## [0.5.0] 2026-12-08
 
 ### Added
