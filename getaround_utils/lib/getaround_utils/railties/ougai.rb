@@ -57,8 +57,10 @@ class GetaroundUtils::Railties::Ougai < Rails::Railtie
     data.deep_merge!(RequestStore.store[:ougai]) \
       if defined?(RequestStore) && RequestStore.store.key?(:ougai)
 
-    data.merge!(sidekiq: Thread.current[:sidekiq_context]) \
-      if defined?(Sidekiq) && Thread.current.key?(:sidekiq_context)
+    # Sidekiq::Context.current leaves an empty hash on any thread that touched it (Puma ones included): only a
+    # context with something in it is worth logging.
+    sidekiq_context = Thread.current[:sidekiq_context] if defined?(Sidekiq)
+    data.merge!(sidekiq: sidekiq_context) if sidekiq_context.present?
   end
 
   initializer :getaround_utils_ougai, before: :initialize_logger do |app|

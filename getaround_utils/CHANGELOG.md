@@ -1,3 +1,10 @@
+## [0.5.2] 2026-12-08
+
+### Fixed
+
+- `GetaroundUtils::Railties::Ougai`: no more `"sidekiq":{}` on logs outside Sidekiq jobs. Sidekiq leaves an empty context
+  on any thread that touched it (web requests included, ~20% of all log lines); only a non-empty one is logged now.
+
 ## [0.5.1] 2026-12-08
 
 ### Changed
