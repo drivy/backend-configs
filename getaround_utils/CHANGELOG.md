@@ -1,3 +1,22 @@
+## Unreleased
+
+### Added
+
+- `GetaroundUtils::Sidekiq::JobLogger`: structured Sidekiq job logs (args, start, and done / failed / interrupted), from
+  drivy-rails' `Drivy::Sidekiq::Logging`, with the same captions and fields, plus `job_attempt`, `job_hostname`,
+  `job_process` and `job_log_version`. Also fixed on the way: the queue wait to the millisecond (Sidekiq 8 times are
+  epoch milliseconds), the run time on a monotonic clock, `job_stopped_at` in UTC, and jobs interrupted by a shutdown
+  logged as `interrupted`.
+    ```ruby
+    require 'getaround_utils/sidekiq/job_logger'
+    Sidekiq.default_configuration[:job_logger] = GetaroundUtils::Sidekiq::JobLogger
+    ```
+
+### Changed
+
+- `GetaroundUtils::Ougai::JsonFormatter`: adds `timestamp`, the time of the log in epoch milliseconds, which New Relic
+  uses as the log's time instead of when it read the line.
+
 ## [0.4.0] 2026-11-23
 
 ### Breaking Changes
