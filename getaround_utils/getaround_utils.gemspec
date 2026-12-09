@@ -28,7 +28,7 @@ Gem::Specification.new do |gem|
   gem.add_development_dependency 'rspec', '~> 3.13'
   gem.add_development_dependency 'rspec-rails', '~> 8.0'
   gem.add_development_dependency 'rubocop', '~> 1.92.2'
-  gem.add_development_dependency 'webmock', '~> 3.25'
+  gem.add_development_dependency 'webmock', '~> 4.4'
 
   # Functional (optional) dependencies
   gem.add_development_dependency 'dotenv', '~> 3.2.0'
